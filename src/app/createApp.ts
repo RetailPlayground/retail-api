@@ -1,17 +1,23 @@
 import express from "express";
 import { ApolloServer } from "@apollo/server";
 import { expressMiddleware } from "@as-integrations/express5";
+import { queryResolvers } from "../graphql/resolvers/queryResolvers";
 
 const typeDefs = `#graphql
+  type Product {
+    id: ID!
+    name: String!
+    price: Float!
+  }
+
   type Query {
     hello: String!
+    products: [Product!]!
   }
 `;
 
 const resolvers = {
-  Query: {
-    hello: () => "Hello world",
-  },
+  Query: queryResolvers,
 };
 
 export async function createApp() {
